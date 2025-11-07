@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="nav-item">Inicio</a>
+            <a href="Vision.html" class="nav-item">Vision</a>
+            <a href="Compromiso.html" class="nav-item">Compromiso</a>
+        </nav>
+    </header>
+    <h1>Nuestro equipo</h1>
+    <div class="imagenesnuestras">
+<img src="santinogoat.jpeg" alt="santino" class="circulo">
+<img src="WhatsApp Image 2025-11-06 at 18.37.55.jpeg" alt="sofia" class="circulo">
+<img src="mariano.jpeg" alt="mariano" class="circulo">
+<img src="gerito.jpeg" alt="gero" class="circulo">
+<img src="joaquin.jpeg" alt="joaquin" class="circulo">
+</div>
+    <h1>Acerca de nuestro proyecto</h1>
+    <p> Nuestro proyecto "¿Como esta mi tanque?" se trata de tomar las mediciones de los sensores que pueden ser implementados en tanques de agua y analizarlos para saber cuantro litros se lo puede rellenar.<br>
+        El analisis que se hace mayormente son de sensores de luz, sensores de proximidad y cuantos litros fueron recargados en el tanque. Utilizamos diferentes tipos de sensores para realizar las medidas y estos sensores son: </p>
+    <div>
+        <li>Sensor LDR</li>
+        <li>Dallas DS18b20</li>
+        <li>Sensor HC-SR04</li>
+    </div>
+    <h2>Sensor LDR:</h2>
+    <p>Es un sensor de luz que mide la cantidad de luz que incide sobre el sensor. La resistencia del sensor varía en función de la cantidad de luz que recibe, lo que permite medir la intensidad luminica.</p>
+    <h2>Sensor DS18b20:</h2>
+    <p>Es un sensor de temperatura que mide la temperatura del agua en el tanque y la transmite a través de un protocolo digital.
+        <br>También tiene la capacidad de medir la humedad.
+    </p>
+    <h2>Sensor HC-SR04:</h2>
+    <p>Es un sensor de ultrasonido que mide la distancia entre el sensor y la superficie del agua en el tanque. Utiliza ondas de sonido para medir esta distancia y asi poder calcular cuantos litros de agua hay en el tanque.</p>
+<style>
+    header {
+            background-color: #98c6ff82;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #1e40af;
+        }
+        .nav-item:hover {
+            transform: translateY(-2px);
+            background: #6c92f0c1
+        }
+        .nav-item {
+            padding: 12px 24px;
+            margin: 0 8px;
+            text-decoration: none;
+            color: #e8f4fd;
+            font-weight: 600;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: #5a7edc;
+            border: 1px solid #98c6ff82;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        div {
+            font-family: Arial, sans-serif;
+            font-size: 22px;
+            color: rgb(0, 0, 0);
+            width: 220px;
+            background-color: #98c6ff82;
+            border-radius: 15px;
+        }
+        body {
+            background-color: #c6d5ff;
+            
+        }
+        h1 {
+            color: rgb(7, 72, 175);
+            text-align: center;
+        }
+        p {
+            font-family: Arial, sans-serif;
+            font-size: 22px;
+            color: rgb(0, 0, 0);
+            margin: 30px;
+            background-color: #98c6ff82;
+            
+        }
+        h2 {
+            color: rgb(0, 0, 0);
+            text-align: left;
+}
+.circulo{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit: cover;
+    margin-right:50px;
+}
+.imagenesnuestras{
+    display:flex;
+    flex-direction: row;
+    transform:translateX(125%);
+    background-color:#c6d5ff;
+}
+</style>
+<footer>
+    <p class="futer" style="text-align: center; margin-top: 20px; color: #1f2863b5;">Desarrollado por Mariano Hermosilla, Santino Leiva, Sofia Monti, Geronimo Acuña y Joaquín Pichulmay</p>
+</footer>
+</body>
+</html>

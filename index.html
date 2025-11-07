@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Cómo está mi tanque?</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+         margin: 0;
+         padding: 0; }
+        html { 
+            background: 
+            #dee7ff; }
+        h1 {
+            color: #3a3c6b;
+            text-align: center;
+        }
+        h2 {
+            text-align: center;
+            background-color: #759fee70;
+            color: #333446;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            padding: 8px 0;
+
+        }
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+            margin-top: 30px;
+        }
+        .sensors-card {
+            display: flex;
+            gap: 24px;
+            background: #81b3ffbd;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 32px 40px;
+            justify-content: center;
+        }
+        .sensor-box {
+            min-width: 210px;
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #b3c6e0;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+            padding: 18px 20px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .sensor-box:hover {
+            background: #eaf2ff;
+            border: 2px solid #759fee;
+        }
+        dt {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #4b5ba3;
+            margin-bottom: 8px;
+        }
+        dd {
+            margin: 6px 0;
+            font-size: 1em;
+            font-weight: bold;
+            color: #1e1b1b;
+        }
+
+        .header-conteiner {
+            text-align: center;
+            background-color: #98C7FF;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+            max-width: 100%;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .header-conteiner h1 {
+            color: #40439d;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: bolder;
+        }
+        .header-conteiner h2 {
+            text-align: center;
+            background-color: #558cf470;
+            color: #2f3269;
+            border-radius: 15px;
+            margin-bottom: 0;
+            padding: 8px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .valor {
+            color: #799EFF;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .agua-section {
+            display: flex;
+            flex-direction: row;
+            gap: 40px;
+            align-items: flex-start;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .containerAgua {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #b3c6e0;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+            padding: 20px 28px;
+            min-width: 220px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .containerAgua:hover {
+            background: #eaf2ff;
+            border: 2px solid #759fee;
+        }
+        button {
+            display: block;
+            margin: 32px auto 0 auto;
+            padding: 12px 32px;
+            background-color: #4675ebb0;
+            color: white;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+            transition: background 0.2s;
+            transform: translateY(-350px) translateX(-165px);
+        }
+        button:hover {
+            background-color: #5a7edc;
+        }
+        .bidon-container {
+            background: #f8fbff;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 24px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .water-fill {
+            animation: fillWater 2s ease-in-out;
+        }
+        .water-surface {
+            animation: waterWave 2s ease-in-out infinite;
+        }
+        .water-percentage {
+            animation: scaleNumber 0.5s ease-in-out;
+        }
+        .bubble-1 {
+            left: 20%;
+            top: 30%;
+            animation: bubbleFloat1 3s ease-in-out infinite;
+            animation-delay: 0.5s;
+        }
+        .bubble-2 {
+            left: 70%;
+            top: 60%;
+            animation: bubbleFloat2 2.5s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        .bubble-3 {
+            left: 40%;
+            top: 80%;
+            animation: bubbleFloat3 4s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        @keyframes fillWater {
+            0% { height: 0%; }
+            100% { height: 65%; }
+        }
+        @keyframes waterWave {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2px); }
+        }
+        @keyframes scaleNumber {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes bubbleFloat1 {
+            0%, 100% { transform: translateY(0px); opacity: 0.7; }
+            50% { transform: translateY(-20px); opacity: 0.3; }
+        }
+        @keyframes bubbleFloat2 {
+            0%, 100% { transform: translateY(0px); opacity: 0.6; }
+            50% { transform: translateY(-15px); opacity: 0.2; }
+        }
+        @keyframes bubbleFloat3 {
+            0%, 100% { transform: translateY(0px); opacity: 0.5; }
+            50% { transform: translateY(-25px); opacity: 0.1; }
+        }
+        @media (max-width: 900px) {
+            .main-content { gap: 20px; }
+            .sensors-card { flex-direction: column; align-items: center; padding: 20px 10px; }
+            .agua-section { flex-direction: column; gap: 24px; }
+        }
+        .boton-actualizar button {
+            background-color: #2a72dea2;
+            color: white;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+            transition: background 0.2s;
+            padding: 12px 32px;
+            margin: 0;
+        }
+        .boton-actualizar button:hover {
+            background-color: #5a7edc;
+        }
+        .futer {
+             text-align: center;
+            background-color: #98C7FF;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+            max-width: 100%;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .nav-item:hover {
+            transform: translateY(-2px);
+            background: #6c92f0c1
+        }
+        .nav-item {
+            padding: 12px 24px;
+            margin: 0 8px;
+            text-decoration: none;
+            color: #e8f4fd;
+            font-weight: 600;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: #5a7edc;
+            border: 1px solid #98c6ff82;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-conteiner">
+        <h1>¿Cómo está mi tanque?</h1>
+        <h2>Taller Integrador de la Especialidad</h2>
+        <nav>
+            <a href="pagAbout.html" class="nav-item">About</a>
+            <a href="Vision.html" class="nav-item">Vision</a>
+            <a href="Compromiso.html" class="nav-item">Compromiso</a>
+        </nav>
+    </header>
+    <main class="main-content">
+        <section class="sensors-card">
+            <div class="sensor-box">
+                <dt>Medición de luz</dt>
+                <dd>Valor: <span class="valor" id="unidadL">X</span> <span class="valor">lux</span></dd>
+                <dd>Tiempo: <span class="valor" id="tiempoL">X</span></dd>
+            </div>
+            <div class="sensor-box">
+                <dt>Medición de Distancia</dt>
+                <dd>Valor: <span class="valor" id="unidadS">X</span> <span class="valor">cm</span></dd>
+                <dd>Tiempo: <span class="valor" id="tiempoS">X</span></dd>
+            </div>
+            <div class="sensor-box">
+                <dt>Temperatura de las cañerías</dt>
+                <dd>Valor: <span class="valor" id="unidadT">X</span> <span class="valor">°C</span></dd>
+                <dd>Tiempo: <span class="valor" id="tiempoT">X</span></dd>
+            </div>
+        </section>
+        <section class="agua-section">
+            <div class="containerAgua">
+                <dt>Tanque de Agua</dt>
+                <dd>Litros de agua restantes: <span class="valor" id="litrosT">X</span></dd>
+            </div>
+            <div class="bidon-container">
+                <div class="relative w-48 h-80 mx-auto">
+                    <!-- Bidón outline -->
+                    <div class="absolute inset-0 border-4 border-gray-600 rounded-b-3xl rounded-t-lg bg-gray-50/30 backdrop-blur-sm">
+                        <!-- Handle -->
+                        <div class="absolute -right-6 top-16 w-4 h-16 border-4 border-gray-600 border-l-0 rounded-r-lg"></div>
+                        <!-- Cap/Tapa -->
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-16 h-8 bg-gray-600 rounded-t-lg"></div>
+                    </div>
+                    <!-- Water inside -->
+                    <div class="absolute bottom-1 left-1 right-1 top-1 overflow-hidden rounded-b-3xl bg-gray-100/50">
+                        <div id="waterFill" class="water-fill absolute bottom-0 left-0 right-0 bg-gradient-to-t from-blue-600 via-blue-400 to-blue-300 shadow-inner border-t-2 border-blue-200/50" style="height:65%;">
+                            <!-- Water surface animation -->
+                            <div class="water-surface absolute top-0 left-0 right-0 h-4 bg-gradient-to-b from-blue-200 to-transparent"></div>
+                            <!-- Water bubbles -->
+                            <div class="bubble-1 absolute w-2 h-2 bg-blue-100 rounded-full opacity-70"></div>
+                            <div class="bubble-2 absolute w-1 h-1 bg-blue-100 rounded-full opacity-60"></div>
+                            <div class="bubble-3 absolute w-1.5 h-1.5 bg-blue-100 rounded-full opacity-50"></div>
+                        </div>
+                    </div>
+                    <!-- Water level indicator lines -->
+                    <div class="absolute left-0 top-0 bottom-0 flex flex-col justify-between py-2">
+                        <div class="flex items-center">
+                            <div class="w-3 h-0.5 bg-gray-400"></div>
+                            <span class="ml-2 text-xs text-gray-600">100%</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-3 h-0.5 bg-gray-400"></div>
+                            <span class="ml-2 text-xs text-gray-600">75%</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-3 h-0.5 bg-gray-400"></div>
+                            <span class="ml-2 text-xs text-gray-600">50%</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-3 h-0.5 bg-gray-400"></div>
+                            <span class="ml-2 text-xs text-gray-600">25%</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-3 h-0.5 bg-gray-400"></div>
+                            <span class="ml-2 text-xs text-gray-600">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 text-center">
+                    <div id="waterPercentage" class="water-percentage text-2xl text-blue-600">
+                        Inicie la actualización.
+                    </div>
+                    <div id="waterLiters" class="text-gray-600 mt-2">
+                        ?L de 9L
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="boton-actualizar">
+            <button onclick="datos()">¡Empezar actualización!</button>
+        </div>
+    </main>
+    <footer>
+        <p class="futer" style="text-align: center; margin-top: 20px; color: #1f2863b5;">Desarrollado por Mariano Hermosilla, Santino Leiva, Sofia Monti, Geronimo Acuña y Joaquín Pichulmay</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+    const capacidadMaxima = 9;
+    function datos(){
+        const ipServidor = "192.168.5.234"
+        const datoLuz = document.getElementById("unidadL");
+        const datoTiempoLuz = document.getElementById("tiempoL");
+        fetch(`http://${ipServidor}/luz`)
+        .then(function(respuesta) { 
+            return respuesta.json(); 
+        })
+        .then(function(datos) { 
+            datoLuz.innerHTML = datos.valorLDR;
+            datoTiempoLuz.innerHTML = `${datos.timestamp}`;
+            if(datos.valorLDR < 200){
+                Swal.fire({
+                 icon: "info",
+                 text: "La tapa de su tanque se abrió",
+                 footer: '¿Fue usted?',
+                 showConfirmButton: false,
+                 timer: 5000
+                });
+            } else {
+                document.body.style.background = '#dee7ff';
+            }
+        }); 
+        const datoDistancia = document.getElementById("unidadS");
+        const datoTiempoDistancia = document.getElementById("tiempoS");
+        fetch(`http://${ipServidor}/distancia`) 
+        .then(function(respuesta) { 
+            return respuesta.json(); 
+        })
+        .then(function(datos) { 
+            datoDistancia.innerHTML = `${Math.round(datos.valorDistancia)}`;
+            datoTiempoDistancia.innerHTML = `${datos.timestamp}`;
+            let litrosT = document.getElementById("litrosT");
+            let altura = 3;
+            let radio = 1;
+            let medicion = (datos.valorDistancia)/100;
+            let litros = Math.round((Math.PI*radio*(altura-medicion))*1000)/1000;
+            if(litros > capacidadMaxima){
+                litros = capacidadMaxima;
+                Swal.fire({
+                 icon: "error",
+                 text: "¡Su tanque se está rebalsando!",
+                 footer: '¿¡Qué puedo hacer?!',
+                 showConfirmButton: false,
+                 timer: 5000
+                });
+
+            }
+            else if(litros < 0){
+                litros = 0;
+                Swal.fire({
+                 icon: "error",
+                 text: "¡Su tanque está vacío!",
+                 footer: '¿¡Qué puedo hacer?!',
+                 showConfirmButton: false,
+                 timer: 5000
+                });
+            }
+            litrosT.innerHTML = `${litros} litros`;
+            let porcentaje = Math.max(0, Math.min(100, Math.round((litros / capacidadMaxima) * 100)));
+            document.getElementById("waterPercentage").innerText = porcentaje + "%";
+            document.getElementById("waterLiters").innerText = `${litros}L de ${capacidadMaxima}L`;
+            document.getElementById("waterFill").style.height = porcentaje + "%";
+        }); 
+
+        const datoTemperatura = document.getElementById("unidadT");
+        const datoTiempoTemperatura = document.getElementById("tiempoT");
+        fetch(`http://${ipServidor}/temp`) 
+        .then(function(respuesta) { 
+            return respuesta.json(); 
+        })
+        .then(function(datos) { 
+            datoTemperatura.innerHTML = `${datos.valorTemperaturita.toFixed(2)}`;
+            datoTiempoTemperatura.innerHTML =` ${datos.timestamp}`;
+        }); 
+    }
+    setInterval(datos,2000);
+    </script>
+</body>
+</html>
